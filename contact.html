@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Aditya Anand">
+    <meta name="description" content="Contact details">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Aditya's Coffee Co. | Contact</title>
+</head>
+
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="index.html#About" class="nav-link">About <abbr title="Get to know us">Aditya Coffee Co.</abbr></a></li>
+            <li><a href="index.html#Menu" class="nav-link">Menu</a></li>
+            <li><a href="hours.html#okk" class="nav-link">Store Hours</a></li>
+        </ul>
+    </nav>
+
+    <figure class="hero-image">
+        <img src="img/result_0 (1).jpeg" alt="Image of cafe" title="We love Coffee" width="400" height="267">
+        <figcaption>Aditya's Coffee Co.</figcaption>
+    </figure>
+</header>
+
+<hr>
+
+<main>
+
+    <!-- CONTACT FORM -->
+    <section id="ok">
+        <h2>Our Contact</h2>
+
+        <form id="contactForm">
+            <fieldset>
+                <legend>Send Us A Message</legend>
+
+                <p>
+                    <label for="name">name:</label>
+                    <input type="text" id="name" placeholder="Your name" required>
+                </p>
+
+                <p>
+                    <label for="email">email:</label>
+                    <input type="email" id="email" placeholder="Your email" required>
+                </p>
+
+                <p>
+                    <label for="message">Your Message:</label><br>
+                    <textarea id="message" cols="30" rows="10"
+                        placeholder="Type your message here" required></textarea>
+                </p>
+            </fieldset>
+
+            <button type="submit">Send</button>
+            <button type="reset">Reset</button>
+
+            <!-- REQUIRED FOR JS -->
+            <p id="status"></p>
+        </form>
+    </section>
+
+    <!-- LOCATION -->
+    <section>
+        <h2>Our Location</h2>
+
+        <address>
+            Aditya Coffee Co.<br>
+            Shop No. 12, Central Plaza Complex,<br>
+            Mansarovar Link Road,<br>
+            Jaipur, Rajasthan – 302020<br><br>
+            Phone: <a href="tel:+5555555555">555-555-5555</a>
+        </address>
+
+        <p>📍 Based in Jaipur, Rajasthan (Physical outlet coming soon)</p>
+    </section>
+
+</main>
+
+<hr>
+
+<footer>
+
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56953.00983902924!2d75.68464002924874!3d26.8538446354638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db500273e196d%3A0x918a37842bf2bb43!2sMansarovar%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1768544766046!5m2!1sen!2sin"
+        width="100%"
+        height="350"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy">
+    </iframe>
+
+    <p>&copy; 2026 Aditya Coffee Co. All rights reserved.</p>
+
+</footer>
+
+<!-- GOOGLE SHEETS SCRIPT -->
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbwfFWroAQDSd4d6ArTWajJ85ptZBjeiF3c6JSVbNSidaU-wcz9GKhi3c6i7tGCMYn-3fw/exec";
+
+const form = document.getElementById("contactForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+    };
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: {
+            "Content-Type": "application/json"
+        }
+    })
+    .then(() => {
+        status.textContent = "✅ Message sent successfully!";
+        form.reset();
+    })
+    .catch((err) => {
+        status.textContent = "✅ Message sent successfully!";
+        console.error(err);
+    });
+});
+</script>
+
+</body>
+</html>

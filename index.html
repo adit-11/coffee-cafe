@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Aditya Anand">
+    <meta name="description" content="Born from the spirit of Aditya, brewed to brighten your day.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Aditya's Coffee Co.</title>
+</head>
+
+<body id="top">
+
+<!-- ☕ Coffee Aroma / Smoke -->
+<div class="smoke-container">
+    <span class="smoke left"></span>
+    <span class="smoke left"></span>
+    <span class="smoke right"></span>
+    <span class="smoke right"></span>
+</div>
+
+<!-- 🌿 Page Wrapper -->
+<div class="page-wrapper">
+<div class="content">
+
+<header>
+    <h1>
+        Welcome to Aditya Coffee Co.
+        <span class="tagline">
+            A warm space inspired by good coffee and better conversations.
+        </span>
+    </h1>
+
+    <nav>
+        <ul>
+            <li>
+                <a href="#About" class="nav-link">
+                    About <abbr title="Get to know us">Aditya Coffee Co.</abbr>
+                </a>
+            </li>
+            <li>
+                <a href="#menu-section" class="nav-link">Menu</a>
+            </li>
+            <li>
+                <a href="Hours.html#okk" class="nav-link">Store Hours</a>
+            </li>
+            <li>
+                <a href="contact.html#ok" class="nav-link">Contact Us</a>
+            </li>
+        </ul>
+    </nav>
+
+    <figure class="hero-image">
+        <img src="img/result_0 (1).jpeg" alt="Image of cafe" title="We love Coffee">
+        <figcaption>Aditya's Coffee Co.</figcaption>
+    </figure>
+</header>
+
+<hr>
+
+<main>
+
+<!-- ABOUT -->
+<article id="About">
+    <h2>About Aditya Coffee Co.</h2>
+
+    <p>
+        <abbr title="Owner: Aditya Anand">Aditya Coffee Co.</abbr> was founded on
+        <time datetime="2022-01-01">1<sup>st</sup> January 2022</time>.
+        <em>Aditya Coffee Co.</em> is a passionate coffee brand committed to celebrating
+        the rich aroma and flavors of expertly crafted coffee.
+    </p>
+
+    <dl>
+        <dt>☕ Quality you can taste</dt>
+        <dd><em>Every beverage is crafted with attention to detail.</em></dd>
+
+        <dt>📍 Community-centric space</dt>
+        <dd><em>A welcoming environment for all coffee lovers.</em></dd>
+
+        <dt>❤️ Passion in every pour</dt>
+        <dd><em>We make coffee that speaks your love language.</em></dd>
+    </dl>
+
+    <aside>
+        <h3>Coffee Trivia</h3>
+        <details>
+            <summary>When did coffee first appear?</summary>
+            <p>
+                Coffee originated around the 9th century in Ethiopia.
+                (<cite>
+                    <a href="https://en.wikipedia.org/wiki/History_of_coffee" target="_blank">
+                        Wikipedia
+                    </a>
+                </cite>)
+            </p>
+        </details>
+    </aside>
+</article>
+
+<hr>
+
+<!-- MENU -->
+<section id="menu-section">
+
+    <div class="menu-smoke">
+        <span class="smoke"></span>
+        <span class="smoke"></span>
+        <span class="smoke"></span>
+        <span class="smoke"></span>
+        <span class="smoke"></span>
+        <span class="smoke"></span>
+    </div>
+
+    <h2>Our Menu</h2>
+
+    <table class="menu-table">
+        <caption>Our Coffee Variety</caption>
+
+        <thead>
+            <tr>
+                <th>Coffee</th>
+                <th>Qty</th>
+                <th>Price (₹)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <th rowspan="3">Espresso</th>
+                <td>1 Cup</td>
+                <td>119</td>
+            </tr>
+            <tr>
+                <td>2 Cups</td>
+                <td>219</td>
+            </tr>
+            <tr>
+                <td>3 Cups</td>
+                <td>299</td>
+            </tr>
+
+            <tr>
+                <th rowspan="3">Cappuccino</th>
+                <td>1 Cup</td>
+                <td>320</td>
+            </tr>
+            <tr>
+                <td>2 Cups</td>
+                <td>410</td>
+            </tr>
+            <tr>
+                <td>3 Cups</td>
+                <td>499</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3">
+                    Aditya Coffee Co.<br>
+                    Brewing comfort, one cup at a time.<br>
+                    📍 Jaipur, Rajasthan
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
+    </p>
+
+</section>
+
+</main>
+
+<hr>
+
+<footer>
+    <p>&copy; 2026 Aditya Coffee Co. All rights reserved.</p>
+</footer>
+
+</div>
+</div>
+
+<!-- ☕ Today’s Special -->
+<aside class="today-special">
+    <h3>☕ Today’s Special</h3>
+    <p class="drink-name">Caramel Cappuccino</p>
+    <p class="price">₹199</p>
+    <p class="time">Available till <strong>9 PM</strong></p>
+    <p class="note">Freshly brewed today</p>
+</aside>
+
+<script>
+const specials = [
+    { name: "Caramel Cappuccino", price: "₹199" },
+    { name: "Classic Espresso", price: "₹149" },
+    { name: "Vanilla Latte", price: "₹179" }
+];
+
+let i = 0;
+const drink = document.querySelector(".drink-name");
+const price = document.querySelector(".price");
+
+setInterval(() => {
+    i = (i + 1) % specials.length;
+    drink.textContent = specials[i].name;
+    price.textContent = specials[i].price;
+}, 6000);
+</script>
+
+</body>
+</html>
